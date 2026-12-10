@@ -750,9 +750,11 @@ html[data-textsize="large"] body{ zoom:1.15; }
   .app-header, .tabs, .btn, .row-actions, .search-bar, .filter-chips, footer, .modal-backdrop{ display:none !important; }
 }
 /* ---- Tamil calendar ---- */
-#tcRoot{--tc:#E8324C; max-width:620px; margin:0 auto;}
-.tc-head{display:flex; align-items:center; justify-content:space-between; text-align:center; background:var(--tc); color:#fff; border-radius:var(--radius); padding:12px 8px; box-shadow:var(--shadow);}
-.tc-head button{background:none; border:0; color:#fff; font-size:38px; line-height:1; padding:4px 14px; cursor:pointer;}
+#tcRoot,#dashTodayCard{--tc:var(--indigo); --tc-ink:#fff;}
+[data-theme="dark"] #tcRoot,[data-theme="dark"] #dashTodayCard{--tc:var(--indigo-deep); --tc-ink:#14100B;}
+#tcRoot{max-width:620px; margin:0 auto;}
+.tc-head{display:flex; align-items:center; justify-content:space-between; text-align:center; background:var(--tc); color:var(--tc-ink); border-radius:var(--radius); padding:12px 8px; box-shadow:var(--shadow);}
+.tc-head button{background:none; border:0; color:var(--tc-ink); font-size:38px; line-height:1; padding:4px 14px; cursor:pointer;}
 .tc-title{font-size:21px; font-weight:700;}
 .tc-big{font-size:32px; font-weight:800; letter-spacing:.5px;}
 .tc-dayhead{margin-top:18px;}
@@ -760,18 +762,18 @@ html[data-textsize="large"] body{ zoom:1.15; }
 .tc-tools input{width:auto;}
 .tc-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px;}
 .tc-wd{text-align:center; font-weight:800; padding:6px 0; color:var(--ink);}
-.tc-wd.sun{color:var(--tc);}
+.tc-wd.sun{color:var(--ledger-red);}
 .tc-cell{display:flex; flex-direction:column; align-items:center; min-height:68px; padding:3px 2px; background:var(--card); color:var(--ink); border:2px solid var(--line); border-radius:8px; cursor:pointer; font-family:inherit; overflow:hidden;}
 .tc-t{align-self:flex-end; font-size:10.5px; line-height:1.1; opacity:.65; padding-right:3px;}
 .tc-g{font-size:20px; font-weight:800; line-height:1.3;}
 .tc-ic{font-size:11px; line-height:1.3; white-space:nowrap;}
 .tc-cell.out{opacity:.35; justify-content:center;}
-.tc-cell.sun{color:var(--tc);}
-.tc-cell.hol{background:var(--tc); border-color:var(--tc); color:#fff;}
-.tc-cell.today{background:#2E8B45; border-color:#2E8B45; color:#fff;}
+.tc-cell.sun{color:var(--ledger-red);}
+.tc-cell.hol{background:var(--ledger-red); border-color:var(--ledger-red); color:#fff;}
+.tc-cell.today{background:var(--teal); border-color:var(--teal); color:#fff;}
 .tc-cell.sel{border-color:var(--ink);}
 .tc-card{margin-top:12px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);}
-.tc-card-h{background:var(--tc); color:#fff; text-align:center; font-weight:700; padding:8px;}
+.tc-card-h{background:var(--tc); color:var(--tc-ink); text-align:center; font-weight:700; padding:8px;}
 .tc-row{display:flex; justify-content:space-between; gap:12px; padding:9px 16px; border-bottom:1px dashed var(--line);}
 .tc-row:last-child{border-bottom:0;}
 .tc-row span:last-child{text-align:right;}
@@ -789,7 +791,7 @@ html[data-textsize="large"] body{ zoom:1.15; }
 .tc-legend{display:flex; gap:8px; justify-content:center; padding:8px; font-size:12px;}
 .tc-legend span{padding:2px 10px; border-radius:6px;}
 .tc-tools{flex-wrap:wrap;} .tc-tools select{width:auto;} .tc-dayhead{scroll-margin-top:70px;}
-#dashTodayCard{margin-bottom:14px;} #dashTodayCard .tc-card{margin-top:0; --tc:#E8324C;}
+#dashTodayCard{margin-bottom:14px;} #dashTodayCard .tc-card{margin-top:0;}
 #dashTasksCard{display:none;}
 .cx-totals{display:grid; grid-template-columns:repeat(3,1fr); text-align:center; padding:10px 4px; border-bottom:1px dashed var(--line);}
 .cx-totals small{display:block; color:var(--ink-soft);}
@@ -799,6 +801,19 @@ html[data-textsize="large"] body{ zoom:1.15; }
 .cx-bar{height:7px; margin:6px 16px 10px; background:var(--line); border-radius:4px; overflow:hidden;}
 .cx-bar i{display:block; height:100%; background:var(--teal);}
 .cx-hide{display:none !important;}
+[data-theme="dark"] .tc-cell.sun,[data-theme="dark"] .tc-wd.sun{color:var(--ledger-red);}
+.tc-hg{display:inline-block; padding:1px 8px; border-radius:6px; font-weight:700;}
+.tc-hg.good{background:var(--teal-bg); color:var(--teal);} .tc-hg.bad{background:var(--ledger-red-bg); color:var(--ledger-red);}
+.tc-tabs{display:flex; gap:6px; margin:12px 0 0;}
+.tc-tabs button{flex:1; padding:9px 4px; font:inherit; font-weight:700; border:2px solid var(--line); background:var(--card); color:var(--ink); border-radius:10px; cursor:pointer;}
+.tc-tabs button.on{background:var(--tc); border-color:var(--tc); color:var(--tc-ink);}
+.tc-chips{display:flex; flex-wrap:wrap; gap:6px; padding:8px 12px 0;}
+.tc-chip{background:var(--paper-deep); border:1px solid var(--line); border-radius:999px; padding:3px 11px; font-size:13px; line-height:1.5;}
+.tc-chip.good{background:var(--teal-bg); border-color:var(--teal); color:var(--teal);}
+.tc-chip.bad{background:var(--ledger-red-bg); border-color:var(--ledger-red); color:var(--ledger-red);}
+.tc-chip.hl{background:var(--turmeric-bg); border-color:var(--turmeric); font-weight:700;}
+.tc-more{margin:8px 0 2px; border-bottom:1px dashed var(--line);}
+.tc-more summary{cursor:pointer; padding:6px 14px; font-size:13px; color:var(--ink-soft);}
 </style>
 </head>
 <body>
@@ -1097,7 +1112,7 @@ html[data-textsize="large"] body{ zoom:1.15; }
           <div id="comfortBlock" style="width:100%;"></div>
           <label style="display:flex; align-items:center; gap:10px; width:100%; padding:10px 0; cursor:pointer;">
             <input type="checkbox" id="cxShowTodayInput" checked style="width:20px;height:20px;">
-            <span>Home பக்கத்தில் "இன்று" card காட்டு <small>(Show today card on Home)</small></span>
+            <span data-i18n="showTodayCard">Show today card on Home</span>
           </label>
         </div>
       </div>
@@ -1389,7 +1404,7 @@ function fromDbRow(tableKey, row){
 const T = {
   en: {
     appTitle: "Home Finance",appTagline: "Money, simplified",
-    tabDashboard:"Home", tabIncome:"Income", tabExpense:"Expense", tabSavings:"Savings", tabCalendar:'காலண்டர்', tabTasks:"Tasks", moreMenu:"More",
+    tabDashboard:"Home", tabIncome:"Income", tabExpense:"Expense", tabSavings:"Savings", tabCalendar:'காலண்டர்', showTodayCard:'Home பக்கத்தில் இன்று card காட்டு', tabTasks:"Tasks", moreMenu:"More",
     tabLoans:"Loans", tabPlanner:"Loan Planner", tabBudget:"Budget", tabReports:"Reports", tabSettings:"Settings",
     theme:"Theme", dashTitle:"Overview",
     statIncome:"Total Income", statExpense:"Total Expense", statSavings:"Total Savings",
@@ -1463,7 +1478,7 @@ const T = {
   },
   ta: {
     appTitle: "வீட்டு நிதி",appTagline: "பணம், எளிமையாக",
-    tabDashboard:"முகப்பு", tabIncome:"வருமானம்", tabExpense:"செலவு", tabSavings:"சேமிப்பு", tabCalendar:'Calendar', tabTasks:"பணிகள்", moreMenu:"மேலும்",
+    tabDashboard:"முகப்பு", tabIncome:"வருமானம்", tabExpense:"செலவு", tabSavings:"சேமிப்பு", tabCalendar:'Calendar', showTodayCard:'Show today card on Home', tabTasks:"பணிகள்", moreMenu:"மேலும்",
     tabLoans:"கடன்", tabPlanner:"கடன் திட்டம்", tabBudget:"பட்ஜெட்", tabReports:"அறிக்கைகள்", tabSettings:"அமைப்புகள்",
     theme:"தீம்", dashTitle:"சுருக்கம்",
     statIncome:"மொத்த வருமானம்", statExpense:"மொத்த செலவு", statSavings:"மொத்த சேமிப்பு",
@@ -3997,7 +4012,7 @@ const TC = (()=>{
   function nextChange(fn, from){
     const v = fn(from); let a = from, b = from;
     do { a = b; b += 3600000; } while(fn(b)===v);
-    while(b-a > 20000){ const m = (a+b)/2; if(fn(m)===v) a = m; else b = m; }
+    while(b-a > 500){ const m = (a+b)/2; if(fn(m)===v) a = m; else b = m; }
     return b;
   }
 
@@ -4054,6 +4069,9 @@ const TC = (()=>{
         if(covers || skipped) out.push(key);
       }
     }
+    // Chandra darshan: first evening the crescent is old enough (about a tithi) to be seen
+    const st = md => tithiAt(sunTimes(md).set), h = st(mid), p = st(mid-DAY);
+    if((h===1 && p!==1) || (h===2 && p===0)) out.push('chandra');
     const evening = md => nakAt(sunTimes(md).set);
     if(evening(mid)===2 && evening(mid-DAY)!==2) out.push('karthigai');
     evCache.set(mid, out); return out;
@@ -4073,7 +4091,7 @@ const TC_RASI = 'மேஷம்,ரிஷபம்,மிதுனம்,கட
 const TC_EVENTS = {
   amavasai:['⚫','அமாவாசை'], pournami:['⚪','பௌர்ணமி'], ekadasi:['🪷','ஏகாதசி'], pradosham:['🐂','பிரதோஷம்'],
   shivaratri:['🔱','மாத சிவராத்திரி'], chaturthi:['🐘','சதுர்த்தி'], sankatahara:['🐘','சங்கடஹர சதுர்த்தி'],
-  sashti:['🦚','சஷ்டி'], karthigai:['🪔','கார்த்திகை விரதம்']
+  sashti:['🦚','சஷ்டி'], karthigai:['🪔','கார்த்திகை விரதம்'], chandra:['🌙','சந்திர தரிசனம்']
 };
 // Fixed weekday tables, Sunday → Saturday
 const TC_NALLA = [['07.45 - 08.45','03.15 - 04.15'],['06.15 - 07.15','03.00 - 04.00'],['07.45 - 08.45','04.45 - 05.45'],['09.15 - 10.15','04.45 - 05.45'],['10.45 - 11.45','12.15 - 01.15'],['09.15 - 10.15','04.45 - 05.45'],['07.45 - 08.45','04.45 - 05.45']];
@@ -4092,45 +4110,96 @@ function tcHoraTable(wd, selMid){
     return `<td class="${good?'good':'bad'}${i===now?' now':''}">${name}</td>`; };
   let rows = '';
   for(let i=0; i<12; i++) rows += `<tr><th>${h(i)} - ${h(i+1)}</th>${cell(i)}${cell(i+12)}</tr>`;
-  return `<table class="tc-hora"><thead><tr><th>நேரம்</th><th>பகல் (AM→PM)</th><th>இரவு (PM→AM)</th></tr></thead><tbody>${rows}</tbody></table>
-    <div class="tc-legend"><span class="good">சுப ஓரை</span><span class="bad">அசுப ஓரை</span><span class="now">தற்போது</span></div>`;
+  return `<table class="tc-hora"><thead><tr><th>${L('நேரம்','Time')}</th><th>${L('பகல் (AM→PM)','Day (AM→PM)')}</th><th>${L('இரவு (PM→AM)','Night (PM→AM)')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="tc-legend"><span class="good">${L('சுப ஓரை','Good horai')}</span><span class="bad">${L('அசுப ஓரை','Avoid')}</span><span class="now">${L('தற்போது','Now')}</span></div>`;
 }
 
-let tcSel = null;   // { y, m, d }
+
+const L = (ta, en) => lang==='ta' ? ta : en;
+const TC_EN = {
+  months:'Chithirai,Vaikasi,Aani,Aadi,Aavani,Purattasi,Aippasi,Karthigai,Margazhi,Thai,Maasi,Panguni',
+  gmonths:'January,February,March,April,May,June,July,August,September,October,November,December',
+  week:'Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday',
+  years:'Prabhava,Vibhava,Sukla,Pramodoota,Prajotpatti,Angirasa,Srimukha,Bhava,Yuva,Dhatu,Isvara,Bahudhanya,Pramathi,Vikrama,Vishu,Chitrabhanu,Subhanu,Tarana,Parthiva,Vyaya,Sarvajit,Sarvadhari,Virodhi,Vikruti,Khara,Nandana,Vijaya,Jaya,Manmatha,Durmukhi,Hevilambi,Vilambi,Vikari,Sarvari,Plava,Subhakrit,Sobhakrit,Krodhi,Visvavasu,Parabhava,Plavanga,Keelaka,Saumya,Sadharana,Virodhikrit,Paridhavi,Pramadicha,Ananda,Rakshasa,Nala,Pingala,Kalayukti,Siddharthi,Raudri,Durmati,Dundubhi,Rudhirodgari,Raktakshi,Krodhana,Akshaya',
+  tithi:'Prathamai,Dvitiyai,Tritiyai,Chaturthi,Panchami,Sashti,Saptami,Ashtami,Navami,Dasami,Ekadasi,Dvadasi,Trayodasi,Chaturdasi',
+  nak:'Ashwini,Bharani,Krithigai,Rohini,Mirugasirisham,Thiruvathirai,Punarpoosam,Poosam,Ayilyam,Magam,Pooram,Uthiram,Hastham,Chithirai,Swathi,Visakam,Anusham,Kettai,Moolam,Pooradam,Uthiradam,Thiruvonam,Avittam,Sathayam,Poorattathi,Uthirattathi,Revathi',
+  yoga:'Vishkambha,Priti,Ayushman,Saubhagya,Sobhana,Atiganda,Sukarma,Dhriti,Soola,Ganda,Vriddhi,Dhruva,Vyaghata,Harshana,Vajra,Siddhi,Vyatipata,Variyan,Parigha,Siva,Siddha,Sadhya,Subha,Sukla,Brahma,Aindra,Vaidhriti',
+  rasi:'Mesham,Rishabam,Mithunam,Kadagam,Simmam,Kanni,Thulam,Viruchigam,Dhanusu,Magaram,Kumbam,Meenam',
+  events:'New Moon (Amavasai),Full Moon (Pournami),Ekadasi,Pradosham,Monthly Shivaratri,Chaturthi,Sankatahara Chaturthi,Sashti,Karthigai Viratham,Chandra Darshan (first crescent)',
+  hora:'Sun,Venus,Mercury,Moon,Saturn,Jupiter,Mars',
+  cities:'Chennai,Madurai,Coimbatore,Trichy,Salem,Tirunelveli,Kanyakumari,Thanjavur,Vellore,Erode,Puducherry,Bengaluru'
+};
+const tcTaNames = {};
+function tcApplyLang(){
+  const plain = { months:TC_MONTHS, gmonths:TC_GMONTHS, week:TC_WEEK, years:TC_YEARS, tithi:TC_TITHI, nak:TC_NAK, yoga:TC_YOGA, rasi:TC_RASI };
+  const nested = { events:[Object.values(TC_EVENTS),1], hora:[TC_HORA,0], cities:[Object.values(CX_CITIES),0] };
+  for(const [k,arr] of Object.entries(plain)){
+    tcTaNames[k] = tcTaNames[k] || [...arr];
+    arr.splice(0, arr.length, ...(lang==='ta' ? tcTaNames[k] : TC_EN[k].split(',')));
+  }
+  for(const [k,[rows,i]] of Object.entries(nested)){
+    tcTaNames[k] = tcTaNames[k] || rows.map(x=>x[i]);
+    const names = lang==='ta' ? tcTaNames[k] : TC_EN[k].split(',');
+    rows.forEach((x,n)=>x[i] = names[n]);
+  }
+}
+
+let tcSel = null;
+let tcTab = 'ledger';   // { y, m, d }
 
 function tcToday(){ const n = new Date(Date.now() + TC.IST); return { y:n.getUTCFullYear(), m:n.getUTCMonth(), d:n.getUTCDate() }; }
 function tcShift(y,m,d){ const x = new Date(Date.UTC(y,m,d)); return { y:x.getUTCFullYear(), m:x.getUTCMonth(), d:x.getUTCDate() }; }
 function tcHoliday(y,m,d){
-  const fixed = { '0-1':'ஆங்கிலப் புத்தாண்டு', '0-26':'குடியரசு தினம்', '4-1':'மே தினம்', '7-15':'சுதந்திர தினம்', '9-2':'காந்தி ஜெயந்தி', '11-25':'கிறிஸ்துமஸ்' };
+  const fixed = { '0-1':L('ஆங்கிலப் புத்தாண்டு','New Year'), '0-26':L('குடியரசு தினம்','Republic Day'), '4-1':L('மே தினம்','May Day'), '7-15':L('சுதந்திர தினம்','Independence Day'), '9-2':L('காந்தி ஜெயந்தி','Gandhi Jayanthi'), '11-25':L('கிறிஸ்துமஸ்','Christmas') };
   const td = TC.tamilDate(y,m,d);
-  const tamil = { '0-1':'தமிழ்ப் புத்தாண்டு', '9-1':'தைப்பொங்கல்', '9-2':'மாட்டுப் பொங்கல்', '9-3':'காணும் பொங்கல்' };
+  const tamil = { '0-1':L('தமிழ்ப் புத்தாண்டு','Tamil New Year'), '9-1':L('தைப்பொங்கல்','Thai Pongal'), '9-2':L('மாட்டுப் பொங்கல்','Mattu Pongal'), '9-3':L('காணும் பொங்கல்','Kaanum Pongal') };
   return fixed[`${m}-${d}`] || tamil[`${td.month}-${td.day}`] || '';
 }
 function tcTime(ms, selMid){
   const x = new Date(ms + TC.IST), h = x.getUTCHours();
   const diff = Math.floor((ms - selMid)/TC.DAY);
-  const day = diff === -2 ? 'நேற்று முன்தினம் ' : diff === -1 ? 'நேற்று ' : diff === 0 ? 'இன்று ' : diff === 1 ? 'நாளை ' : 'நாளை மறுநாள் ';
-  const part = h < 6 ? 'அதிகாலை' : h < 12 ? 'காலை' : h < 16 ? 'பகல்' : h < 19 ? 'மாலை' : 'இரவு';
-  return `${day}${part} ${String(h%12||12).padStart(2,'0')}.${String(x.getUTCMinutes()).padStart(2,'0')}`;
+  const day = diff === -2 ? L('நேற்று முன்தினம் ','2 days ago ') : diff === -1 ? L('நேற்று ','Yesterday ') : diff === 0 ? L('இன்று ','Today ') : diff === 1 ? L('நாளை ','Tomorrow ') : L('நாளை மறுநாள் ','Day after tomorrow ');
+  const part = L(h < 6 ? 'அதிகாலை' : h < 12 ? 'காலை' : h < 16 ? 'பகல்' : h < 19 ? 'மாலை' : 'இரவு', '');
+  const clock = `${String(h%12||12).padStart(2,'0')}.${String(x.getUTCMinutes()).padStart(2,'0')}`;
+  return lang==='ta' ? `${day}${part} ${clock}` : `${day}${clock} ${h<12?'AM':'PM'}`;
 }
-const tcTithiName = i => i===14 ? 'பௌர்ணமி' : i===29 ? 'அமாவாசை' : TC_TITHI[i%15];
+const tcTithiName = i => i===14 ? L('பௌர்ணமி','Pournami') : i===29 ? L('அமாவாசை','Amavasai') : TC_TITHI[i%15];
 function tcElement(fn, names, rise, mid){
   const now = fn(rise), end = TC.nextChange(fn, rise);
-  return `${tcTime(end, mid)} வரை <b>${names(now)}</b><br>பின்பு <b>${names(fn(end+60000))}</b>`;
+  const next = names(fn(end+60000));
+  return lang==='ta' ? `${tcTime(end, mid)} வரை <b>${names(now)}</b><br>பின்பு <b>${next}</b>` : `<b>${names(now)}</b> until ${tcTime(end, mid)}<br>then <b>${next}</b>`;
 }
 
 // Start and end of the tithi (or Karthigai star) behind a viratham
 const TC_SPAN = { amavasai:[29], pournami:[14], ekadasi:[10,25], pradosham:[12,27], shivaratri:[28], chaturthi:[3], sankatahara:[18], sashti:[5,20] };
 function tcSpan(key, mid){
+  if(key==='chandra'){ const t = tcTime(TC.sunTimes(mid).set, mid); return lang==='ta' ? `${t} முதல் (அஸ்தமனத்துக்குப் பின் சிறிது நேரம்)` : `from ${t} (shortly after sunset)`; }
   const fn = key==='karthigai' ? TC.nakAt : TC.tithiAt;
   const want = key==='karthigai' ? [2] : TC_SPAN[key];
   let start = TC.nextChange(fn, mid - 2*TC.DAY);
   while(!want.includes(fn(start+60000))) start = TC.nextChange(fn, start+60000);
   const end = TC.nextChange(fn, start+60000);
-  return `${tcTime(start, mid)} முதல் ${tcTime(end, mid)} வரை`;
+  return lang==='ta' ? `${tcTime(start, mid)} முதல் ${tcTime(end, mid)} வரை` : `${tcTime(start, mid)} to ${tcTime(end, mid)}`;
+}
+
+// Every tithi that runs during the day (sunrise to sunset), with its start and end
+function tcTithiLines(mid, evKeys=[]){
+  const sun = TC.sunTimes(mid), out = [];
+  let t = sun.rise;
+  while(t < sun.set){
+    const i = TC.tithiAt(t), end = TC.nextChange(TC.tithiAt, t);
+    let cur = t - 1.2*TC.DAY, start = cur;
+    for(;;){ const n = TC.nextChange(TC.tithiAt, cur); if(n > t) break; start = n; cur = n + 60000; }
+    const span = lang==='ta' ? `${tcTime(start, mid)} முதல் ${tcTime(end, mid)} வரை` : `${tcTime(start, mid)} to ${tcTime(end, mid)}`;
+    const dup = evKeys.some(k => (TC_SPAN[k]||[]).includes(i));   // already shown as a viratham line
+    if(!dup) out.push(`📅 <b>${cxTithiLabel(i)}</b><br>${span}`);
+    t = end + 60000;
+  }
+  return out;
 }
 
 function renderCalendar(){
+  tcApplyLang();
   const root = document.getElementById('tcRoot');
   if(!root) return;
   if(!tcSel) tcSel = tcToday();
@@ -4158,53 +4227,60 @@ function renderCalendar(){
       <span class="tc-ic">${[...new Set(cxDues(c.y,c.m,c.d).filter(u=>!u.paid).map(u=>u.icon))].join('')}${cxEventsOn(c.y,c.m,c.d).length?'🎂':''}</span></button>`;
   }
 
-  const dayEvents = TC.events(y,m,d).map(k=>`${TC_EVENTS[k][0]} <b>${TC_EVENTS[k][1]}</b><br>${tcSpan(k, mid)}`);
+  const dayEvents = [...tcTithiLines(mid, TC.events(y,m,d)), ...TC.events(y,m,d).map(k=>`${TC_EVENTS[k][0]} <b>${TC_EVENTS[k][1]}</b><br>${tcSpan(k, mid)}`)];
   const hol = tcHoliday(y,m,d);
   if(hol) dayEvents.unshift(`🎉 ${hol}`);
   const nak = TC.nakAt(sun.rise);
-  const nokku = [3,5,7,11,20,21,22,23,25].includes(nak) ? '⬆️ மேல் நோக்கு நாள்'
-              : [1,2,8,9,10,15,18,19,24].includes(nak) ? '⬇️ கீழ் நோக்கு நாள்' : '↔️ சம நோக்கு நாள்';
+  const nokku = [3,5,7,11,20,21,22,23,25].includes(nak) ? L('⬆️ மேல் நோக்கு நாள்','⬆️ Mel Nokku Naal (upward)')
+              : [1,2,8,9,10,15,18,19,24].includes(nak) ? L('⬇️ கீழ் நோக்கு நாள்','⬇️ Keezh Nokku Naal (downward)') : L('↔️ சம நோக்கு நாள்','↔️ Sama Nokku Naal (level)');
   const chandra = (Math.floor(TC.moonSid(sun.rise)/30) + 5) % 12;
   const card = (title, body) => `<div class="tc-card"><div class="tc-card-h">${title}</div>${body}</div>`;
   const rows = list => list.map(([a,b])=>`<div class="tc-row"><span>${a}</span><span>${b}</span></div>`).join('');
 
   root.innerHTML = `
     <div class="tc-head">
-      <button type="button" data-tcm="-1" aria-label="முந்தைய மாதம்">‹</button>
+      <button type="button" data-tcm="-1" aria-label="${L('முந்தைய மாதம்','Previous month')}">‹</button>
       <div><div class="tc-title">${TC_GMONTHS[m]} - ${y}</div>
         <div>${TC_MONTHS[m1]}${m1!==m2 ? ' - '+TC_MONTHS[m2] : ''}</div></div>
-      <button type="button" data-tcm="1" aria-label="அடுத்த மாதம்">›</button>
+      <button type="button" data-tcm="1" aria-label="${L('அடுத்த மாதம்','Next month')}">›</button>
     </div>
     <div class="tc-tools">
-      <select id="cxCity" aria-label="ஊர்">${Object.entries(CX_CITIES).map(([k,c])=>`<option value="${k}" ${k===cxCity?'selected':''}>${c[0]}</option>`).join('')}</select>
+      <select id="cxCity" aria-label="${L('ஊர்','City')}">${Object.entries(CX_CITIES).map(([k,c])=>`<option value="${k}" ${k===cxCity?'selected':''}>${c[0]}</option>`).join('')}</select>
       <input type="date" id="tcPick" value="${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}" min="2000-01-01" max="2060-12-31">
-      <button type="button" class="btn ghost sm" data-tctoday="1">இன்று</button>
+      <button type="button" class="btn ghost sm" data-tctoday="1">${L('இன்று','Today')}</button>
     </div>
-    <div class="tc-grid">${['ஞா','தி','செ','பு','வி','வெ','ச'].map((w,i)=>`<div class="tc-wd${i===0?' sun':''}">${w}</div>`).join('')}${cells}</div>
+    <div class="tc-grid">${L(['ஞா','தி','செ','பு','வி','வெ','ச'], ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']).map((w,i)=>`<div class="tc-wd${i===0?' sun':''}">${w}</div>`).join('')}${cells}</div>
     <div class="tc-head tc-dayhead">
-      <button type="button" data-tcd="-1" aria-label="முந்தைய நாள்">‹</button>
+      <button type="button" data-tcd="-1" aria-label="${L('முந்தைய நாள்','Previous day')}">‹</button>
       <div><div>${TC_GMONTHS[m]} - ${TC_WEEK[wd]}</div>
         <div class="tc-big">${String(d).padStart(2,'0')}-${String(m+1).padStart(2,'0')}-${y}</div>
         <div>${TC_YEARS[td.year]} - ${TC_MONTHS[td.month]} - ${td.day}</div></div>
-      <button type="button" data-tcd="1" aria-label="அடுத்த நாள்">›</button>
+      <button type="button" data-tcd="1" aria-label="${L('அடுத்த நாள்','Next day')}">›</button>
     </div>
+    <div class="tc-tabs">${[['ledger',L('கணக்கு','Ledger')],['pan',L('பஞ்சாங்கம்','Panchangam')],['hora',L('ஓரை','Horai')]].map(([k,l])=>`<button type="button" data-tctab="${k}" class="${tcTab===k?'on':''}">${l}</button>`).join('')}</div>
+    ${tcTab==='ledger' ? `
     ${cxDayCard(y,m,d)}
-    ${card(nokku, `<div class="tc-note">${dayEvents.join('<br>') || 'விசேஷம் இல்லை'}</div>`)}
-    ${card('நல்ல நேரம்', rows([['காலை',TC_NALLA[wd][0]],['மாலை',TC_NALLA[wd][1]]]))}
-    ${card('கௌரி நல்ல நேரம்', rows([['பகல்',TC_GOWRI[wd][0]],['பிற்பகல் / இரவு',TC_GOWRI[wd][1]]]))}
-    ${card('தவிர்க்க வேண்டிய நேரம்', rows([['ராகு காலம்',TC_RAHU[wd]],['எமகண்டம்',TC_YAMA[wd]],['குளிகை',TC_KULI[wd]]]))}
-    ${card('ஓரை (Horai) அட்டவணை', tcHoraTable(wd, mid))}
-    ${card('பஞ்சாங்கம்', `<div class="tc-pan">
-      <div><h4>திதி</h4>${tcElement(TC.tithiAt, tcTithiName, sun.rise, mid)}</div>
-      <div><h4>நட்சத்திரம்</h4>${tcElement(TC.nakAt, i=>TC_NAK[i], sun.rise, mid)}</div>
-      <div><h4>யோகம்</h4>${tcElement(TC.yogaAt, i=>TC_YOGA[i], sun.rise, mid)}</div>
-      <div><h4>சந்திராஷ்டமம்</h4><b>${TC_RASI[chandra]}</b> ராசி<br>(சூரிய உதய நிலை)</div>
-    </div>` + rows([['சூரிய உதயம்', tcTime(sun.rise, mid).replace('இன்று ','')],['சூரிய அஸ்தமனம்', tcTime(sun.set, mid).replace('இன்று ','')]]))}
-    ${card('விரத தினங்கள்', rows(Object.keys(TC_EVENTS).filter(k=>virathams[k]).map(k=>[
-      `${TC_EVENTS[k][0]} ${TC_EVENTS[k][1]}`, virathams[k].map(x=>`${x} ${TC_WEEK[new Date(Date.UTC(y,m,x)).getUTCDay()]}`).join(', ')])))}
     ${cxManageCards()}
-    <div class="cx-actions">${cxBtn('sharePan','📤 இந்த நாளின் பஞ்சாங்கத்தை WhatsApp-ல் அனுப்ப')}</div>
-    <p class="tc-foot">திருக்கணித முறை (${CX_CITIES[cxCity][0]}) கணக்கீடு. நல்ல நேரம், ராகு காலம் போன்றவை பொது அட்டவணை. வாக்கிய பஞ்சாங்கத்தில் திதி, நட்சத்திர நேரம் மாறுபடலாம். சுப நிகழ்ச்சிகளுக்கு உங்கள் பஞ்சாங்கத்தை சரிபார்க்கவும்.</p>`;
+    ` : ''}
+    ${tcTab==='pan' ? `
+    ${card(nokku, `<div class="tc-note">${dayEvents.join('<br>') || L('விசேஷம் இல்லை','No special event')}</div>`)}
+    ${card(L('நல்ல நேரம்','Nalla Neram'), rows([[L('காலை','Morning'),TC_NALLA[wd][0]],[L('மாலை','Evening'),TC_NALLA[wd][1]]]))}
+    ${card(L('கௌரி நல்ல நேரம்','Gowri Nalla Neram'), rows([[L('பகல்','Day'),TC_GOWRI[wd][0]],[L('பிற்பகல் / இரவு','Afternoon / Night'),TC_GOWRI[wd][1]]]))}
+    ${card(L('தவிர்க்க வேண்டிய நேரம்','Times to avoid'), rows([[L('ராகு காலம்','Rahu Kalam'),TC_RAHU[wd]],[L('எமகண்டம்','Yamagandam'),TC_YAMA[wd]],[L('குளிகை','Kuligai'),TC_KULI[wd]]]))}
+    ${card(L('பஞ்சாங்கம்','Panchangam'), `<div class="tc-pan">
+      <div><h4>${L('திதி','Tithi')}</h4>${tcElement(TC.tithiAt, tcTithiName, sun.rise, mid)}</div>
+      <div><h4>${L('நட்சத்திரம்','Nakshatra')}</h4>${tcElement(TC.nakAt, i=>TC_NAK[i], sun.rise, mid)}</div>
+      <div><h4>${L('யோகம்','Yogam')}</h4>${tcElement(TC.yogaAt, i=>TC_YOGA[i], sun.rise, mid)}</div>
+      <div><h4>${L('சந்திராஷ்டமம்','Chandrashtamam')}</h4><b>${TC_RASI[chandra]}</b> ${L('ராசி','rasi')}<br>(${L('சூரிய உதய நிலை','at sunrise')})</div>
+    </div>` + rows([[L('சூரிய உதயம்','Sunrise'), tcTime(sun.rise, mid).replace(L('இன்று ','Today '),'')],[L('சூரிய அஸ்தமனம்','Sunset'), tcTime(sun.set, mid).replace(L('இன்று ','Today '),'')]]))}
+    ${card(L('விரத தினங்கள்','Viratham days'), rows(Object.keys(TC_EVENTS).filter(k=>virathams[k]).map(k=>[
+      `${TC_EVENTS[k][0]} ${TC_EVENTS[k][1]}`, virathams[k].map(x=>`${x} ${TC_WEEK[new Date(Date.UTC(y,m,x)).getUTCDay()]}`).join(', ')])))}
+    ` : ''}
+    ${tcTab==='hora' ? `
+    ${card(L('ஓரை (Horai) அட்டவணை','Horai chart'), tcHoraTable(wd, mid))}
+    ` : ''}
+    <div class="cx-actions">${cxBtn('sharePan',L('📤 இந்த நாளின் பஞ்சாங்கத்தை WhatsApp-ல் அனுப்ப','📤 Share this day on WhatsApp'))}</div>
+    <p class="tc-foot">${lang==='ta' ? `திருக்கணித முறை (${CX_CITIES[cxCity][0]}) கணக்கீடு. நல்ல நேரம், ராகு காலம் போன்றவை பொது அட்டவணை. வாக்கிய பஞ்சாங்கத்தில் திதி, நட்சத்திர நேரம் மாறுபடலாம். சுப நிகழ்ச்சிகளுக்கு உங்கள் பஞ்சாங்கத்தை சரிபார்க்கவும்.` : `Drik (Thirukanitha) calculation for ${CX_CITIES[cxCity][0]}. Nalla Neram, Rahu Kalam etc. are standard tables. Vakya panchangam timings may differ. Please check your own panchangam for auspicious events.`}</p>`;
 }
 document.getElementById('tcRoot')?.addEventListener('click', e=>{
   const b = e.target.closest('button'); if(!b) return;
@@ -4215,6 +4291,7 @@ document.getElementById('tcRoot')?.addEventListener('click', e=>{
   }
   else if(b.dataset.tcd) tcSel = tcShift(tcSel.y, tcSel.m, tcSel.d + Number(b.dataset.tcd));
   else if(b.dataset.tctoday) tcSel = tcToday();
+  else if(b.dataset.tctab) tcTab = b.dataset.tctab;
   else return;
   renderCalendar();
   if(b.dataset.tc) document.querySelector('.tc-dayhead')?.scrollIntoView({ behavior:'smooth', block:'start' });
@@ -4308,7 +4385,7 @@ function cxNextDate(ev){
   const today = todayISO(), y = Number(today.slice(0,4));
   return [...cxEventDates(ev,y), ...cxEventDates(ev,y+1)].sort().find(s=>s>=today) || '';
 }
-const cxTithiLabel = i => `${i<15?'வளர்பிறை':'தேய்பிறை'} ${tcTithiName(i)}`;
+const cxTithiLabel = i => `${i<15?L('வளர்பிறை','Waxing'):L('தேய்பிறை','Waning')} ${tcTithiName(i)}`;
 
 /* ---- Reminders: overdue/upcoming dues and occasions ---- */
 function cxReminders(){
@@ -4318,13 +4395,13 @@ function cxReminders(){
     cxDues(c.y,c.m,c.d).forEach(u=>{
       if(u.paid || (i<0 && !u.id)) return;      // past loan EMIs have no paid tick
       if(i<0 && u.since && cxISO(c.y,c.m,c.d) < u.since) return;   // not overdue for dates before the bill was added
-      out.push({ sort:i, text:`${u.icon} ${escapeHtml(u.title)}${u.amount?' · '+fmtINR(u.amount):''}`, when: i<0?'நிலுவை':i===0?'இன்று':`${i} நாளில்`, late:i<0 });
+      out.push({ sort:i, text:`${u.icon} ${escapeHtml(u.title)}${u.amount?' · '+fmtINR(u.amount):''}`, when: i<0?L('நிலுவை','Overdue'):i===0?L('இன்று','Today'):L(`${i} நாளில்`, `in ${i} days`), late:i<0 });
     });
   }
   cxItems('event').forEach(e=>{
     const next = cxNextDate(e); if(!next) return;
     const n = cxDaysBetween(today, next);
-    if(n <= (e.data.remind ?? 7)) out.push({ sort:n, text:`🎂 ${escapeHtml(e.title)}`, when: n===0?'இன்று':`${n} நாளில்` });
+    if(n <= (e.data.remind ?? 7)) out.push({ sort:n, text:`🎂 ${escapeHtml(e.title)}`, when: n===0?L('இன்று','Today'):L(`${n} நாளில்`, `in ${n} days`) });
   });
   return out.sort((a,b)=>a.sort-b.sort);
 }
@@ -4332,47 +4409,56 @@ function cxReminders(){
 /* ---- Cards inside the calendar tab ---- */
 const cxCard = (title, body) => `<div class="tc-card"><div class="tc-card-h">${title}</div>${body}</div>`;
 const cxBtn = (action, label, extra='') => `<button type="button" class="btn ghost sm" data-cx="${action}" ${extra}>${label}</button>`;
-const cxSetupNote = () => `<div class="tc-note">இந்த வசதிக்கு Supabase-ல் <b>supabase_calendar.sql</b> ஒருமுறை run செய்து, பக்கத்தை reload செய்யுங்கள்.</div>`;
+const cxSetupNote = () => `<div class="tc-note">${L('இந்த வசதிக்கு Supabase-ல் <b>supabase_calendar.sql</b> ஒருமுறை run செய்து, பக்கத்தை reload செய்யுங்கள்.','Run <b>supabase_calendar.sql</b> once in Supabase, then reload this page.')}</div>`;
 
 function cxDayCard(y,m,d){
   const iso = cxISO(y,m,d), ym = iso.slice(0,7);
-  const groups = [['income','வரவு',state.income],['expense','செலவு',state.expense],['savings','சேமிப்பு',state.savings]];
+  const groups = [['income',L('வரவு','Income'),state.income],['expense',L('செலவு','Expense'),state.expense],['savings',L('சேமிப்பு','Savings'),state.savings]];
   const totals = groups.map(([,label,arr])=>`<div><small>${label}</small><b>${fmtINR(sumBy(arr, e=>e.date===iso))}</b></div>`).join('');
   const entries = groups.flatMap(([key,label,arr])=>arr.filter(e=>e.date===iso).map(e=>
     `<div class="tc-row"><span>${label} · ${escapeHtml(catLabelShort(MODULES[key].cats, e.category||e.type)||'')}${e.notes?`<br><small>${escapeHtml(e.notes)}</small>`:''}</span><span>${fmtINR(e.amount)}</span></div>`)).join('');
   const dues = cxDues(y,m,d).map(u=>`<div class="tc-row"><span>${u.icon} ${escapeHtml(u.title)}${u.amount?' · '+fmtINR(u.amount):''}</span><span>${
-    u.id ? cxBtn('paid', u.paid?'✅ கட்டியாச்சு':'கட்டினேன்', `data-id="${u.id}" data-ym="${ym}"`) : 'EMI நாள்'}</span></div>`).join('');
+    u.id ? cxBtn('paid', u.paid?L('✅ கட்டியாச்சு','✅ Paid'):L('கட்டினேன்','Mark paid'), `data-id="${u.id}" data-ym="${ym}"`) : L('EMI நாள்','EMI day')}</span></div>`).join('');
+  const tasksDue = state.tasks.filter(x=>x.repeat==='none' && x.date===iso).map(x=>`<div class="tc-row"><span>${isTaskDoneNow(x)?'☑':'☐'} ${escapeHtml(x.title)}</span><span></span></div>`).join('');
   const occ = cxEventsOn(y,m,d).map(e=>`<div class="tc-row"><span>🎂 ${escapeHtml(e.title)}</span><span></span></div>`).join('');
-  return cxCard('அன்றைய கணக்கு', `<div class="cx-totals">${totals}</div>${dues}${occ}${entries}
-    <div class="cx-actions">${groups.map(([k,label])=>cxBtn('add', '+ '+label, `data-mod="${k}" data-date="${iso}"`)).join('')}</div>`);
+  return cxCard(L('அன்றைய கணக்கு','Day\'s ledger'), `<div class="cx-totals">${totals}</div>${dues}${occ}${tasksDue}${entries}
+    <div class="cx-actions">${groups.map(([k,label])=>cxBtn('add', '+ '+label, `data-mod="${k}" data-date="${iso}"`)).join('')}${cxBtn('task', L('+ வேலை','+ Task'), `data-date="${iso}"`)}</div>`);
 }
 
 function cxManageCards(){
-  if(!cxReady) return cxCard('நினைவூட்டல் · விசேஷங்கள் · பண்டிகை பட்ஜெட்', cxSetupNote());
+  if(!cxReady) return cxCard(L('நினைவூட்டல் · விசேஷங்கள் · பண்டிகை பட்ஜெட்','Reminders · Occasions · Festival budget'), cxSetupNote());
   const del = id => `${cxBtn('edit','✏️',`data-id="${id}"`)}${cxBtn('del','🗑️',`data-id="${id}"`)}`;
   const row = (left, id) => `<div class="tc-row"><span>${left}</span><span class="cx-nowrap">${del(id)}</span></div>`;
-  const bills = cxItems('bill').map(b=>row(`${b.data.type==='chit'?'🪙':'💡'} ${escapeHtml(b.title)}<br><small>ஒவ்வொரு மாதம் ${b.data.day} தேதி${b.data.amount?' · '+fmtINR(b.data.amount):''}</small>`, b.id)).join('');
+  const bills = cxItems('bill').map(b=>row(`${b.data.type==='chit'?'🪙':'💡'} ${escapeHtml(b.title)}<br><small>${L(`ஒவ்வொரு மாதம் ${b.data.day} தேதி`, `Day ${b.data.day} of every month`)}${b.data.amount?' · '+fmtINR(b.data.amount):''}</small>`, b.id)).join('');
   const events = cxItems('event').map(e=>{
     const x = e.data, next = cxNextDate(e);
     const rule = x.mode==='tithi' ? `${TC_MONTHS[x.tmonth]} ${cxTithiLabel(x.tithi)}` : `${TC_GMONTHS[x.month]} ${x.day}`;
-    return row(`🎂 ${escapeHtml(e.title)}<br><small>${rule}${next?' · அடுத்தது '+next.split('-').reverse().join('-'):''}</small>`, e.id);
+    return row(`🎂 ${escapeHtml(e.title)}<br><small>${rule}${next?L(' · அடுத்தது ',' · next ')+next.split('-').reverse().join('-'):''}</small>`, e.id);
   }).join('');
   const fests = cxItems('fest').map(f=>{
     const x = f.data, left = Math.max(x.target - x.saved, 0), days = cxDaysBetween(todayISO(), x.date);
     const months = Math.max(1, Math.ceil(days/30)), pct = x.target>0 ? Math.min(100, Math.round(x.saved/x.target*100)) : 0;
-    const status = left===0 ? 'இலக்கு எட்டியாச்சு ✅' : days<0 ? `தேதி முடிந்தது · குறைவு ${fmtINR(left)}` : `இன்னும் ${days} நாள் · மாதம் ${fmtINR(Math.ceil(left/months))} ஒதுக்கவும்`;
+    const status = left===0 ? L('இலக்கு எட்டியாச்சு ✅','Target reached ✅') : days<0 ? L(`தேதி முடிந்தது · குறைவு ${fmtINR(left)}`, `Date passed · short by ${fmtINR(left)}`) : L(`இன்னும் ${days} நாள் · மாதம் ${fmtINR(Math.ceil(left/months))} ஒதுக்கவும்`, `${days} days left · set aside ${fmtINR(Math.ceil(left/months))} a month`);
     return `<div class="cx-fest"><div class="tc-row"><span><b>${escapeHtml(f.title)}</b><br><small>${fmtINR(x.saved)} / ${fmtINR(x.target)} (${pct}%)<br>${status}</small></span><span class="cx-nowrap">${del(f.id)}</span></div>
       <div class="cx-bar"><i style="width:${pct}%"></i></div></div>`;
   }).join('');
-  const empty = '<div class="tc-note">இன்னும் எதுவும் சேர்க்கவில்லை</div>';
+  const empty = `<div class="tc-note">${L('இன்னும் எதுவும் சேர்க்கவில்லை','Nothing added yet')}</div>`;
   const add = (kind,label) => `<div class="cx-actions">${cxBtn('new', '+ '+label, `data-kind="${kind}"`)}</div>`;
-  return cxCard('Bill / சீட்டு நினைவூட்டல்', (bills||empty) + add('bill','Bill / சீட்டு'))
-    + cxCard('குடும்ப விசேஷங்கள்', (events||empty) + add('event','விசேஷம்'))
-    + cxCard('பண்டிகை பட்ஜெட்', (fests||empty) + add('fest','பண்டிகை'));
+  return cxCard(L('Bill / சீட்டு நினைவூட்டல்','Bill / Chit reminders'), (bills||empty) + add('bill',L('Bill / சீட்டு','Bill / Chit')))
+    + cxCard(L('குடும்ப விசேஷங்கள்','Family occasions'), (events||empty) + add('event',L('விசேஷம்','Occasion')))
+    + cxCard(L('பண்டிகை பட்ஜெட்','Festival budget'), (fests||empty) + add('fest',L('பண்டிகை','Festival')));
 }
 
 /* ---- Home "today" card ---- */
+function tcCurrentHora(){
+  const sh = Date.now() + TC.IST - 6*3600000, dayStart = Math.floor(sh/TC.DAY)*TC.DAY;
+  const i = Math.floor((sh - dayStart)/3600000), wd = new Date(dayStart).getUTCDay();
+  const [name, good] = TC_HORA[(TC_HORA_START[wd] + i) % 7];
+  const f = h => `${String(h%12||12).padStart(2,'0')}.00${lang==='ta' ? '' : (h%24<12?' AM':' PM')}`;
+  return { name, good, range: `${f((6+i)%24)} - ${f((7+i)%24)}` };
+}
 function renderTodayCard(){
+  tcApplyLang();
   const el = document.getElementById('dashTodayCard'); if(!el) return;
   // with the card off, the original tasks card comes back
   document.getElementById('dashTasksCard').style.display = cxShowToday ? 'none' : 'block';
@@ -4380,16 +4466,24 @@ function renderTodayCard(){
   const { y,m,d } = tcToday(), wd = new Date(Date.UTC(y,m,d)).getUTCDay(), td = TC.tamilDate(y,m,d);
   const rows = list => list.map(([a,b])=>`<div class="tc-row"><span>${a}</span><span>${b}</span></div>`).join('');
   const mid = TC.midnight(y,m,d), hol = tcHoliday(y,m,d);
-  const special = [hol && `🎉 <b>${hol}</b>`, ...TC.events(y,m,d).map(k=>`${TC_EVENTS[k][0]} <b>${TC_EVENTS[k][1]}</b><br>${tcSpan(k, mid)}`)].filter(Boolean).join('<br>');
+  const special = [hol && `🎉 <b>${hol}</b>`, ...tcTithiLines(mid, TC.events(y,m,d)), ...TC.events(y,m,d).map(k=>`${TC_EVENTS[k][0]} <b>${TC_EVENTS[k][1]}</b><br>${tcSpan(k, mid)}`)].filter(Boolean).join('<br>');
+  const hr = tcCurrentHora(), now = Date.now();
   const tasks = todaysRelevantTasks().filter(x=>!isTaskDoneNow(x));
   const reminders = cxReminders().map(r=>`<div class="tc-row${r.late?' cx-late':''}"><span>${r.text}</span><span>${r.when}</span></div>`).join('');
-  el.innerHTML = cxCard(`இன்று · ${TC_WEEK[wd]} · ${TC_MONTHS[td.month]} ${td.day}`,
-    (special ? `<div class="tc-note">${special}</div>` : '')
-    + rows([['நல்ல நேரம்', TC_NALLA[wd].join('<br>')], ['ராகு காலம்', TC_RAHU[wd]],
-            ['இன்றைய வேலைகள்', tasks.length ? tasks.map(x=>'☐ '+escapeHtml(x.title)).join('<br>') : 'நிலுவை இல்லை']])
+  const until = (fn, names) => { const i = fn(now), end = TC.nextChange(fn, now); return `${names(i)} · ${tcTime(end, mid)} ${L('வரை','until')}`; };
+  const chip = (txt, cls='') => `<span class="tc-chip ${cls}">${txt}</span>`;
+  const evChips = [hol && chip(`🎉 ${hol}`, 'hl'), ...TC.events(y,m,d).map(k=>chip(`${TC_EVENTS[k][0]} ${TC_EVENTS[k][1]}`, 'hl'))].filter(Boolean).join('');
+  const more = [...tcTithiLines(mid, TC.events(y,m,d)), ...TC.events(y,m,d).map(k=>`${TC_EVENTS[k][0]} <b>${TC_EVENTS[k][1]}</b><br>${tcSpan(k, mid)}`)].join('<br>');
+  el.innerHTML = cxCard(`${L('இன்று','Today')} · ${TC_WEEK[wd]} · ${String(d).padStart(2,'0')}-${String(m+1).padStart(2,'0')}-${y} · ${TC_MONTHS[td.month]} ${td.day}`,
+    `<div class="tc-chips">${chip('📅 '+until(TC.tithiAt, i=>cxTithiLabel(i)))}${chip('⭐ '+until(TC.nakAt, i=>TC_NAK[i]))}</div>`
+    + `<div class="tc-chips">${chip(`🕐 ${L('ஓரை','Horai')}: ${hr.name} ${hr.range}`, hr.good?'good':'bad')}${chip(`✅ ${TC_NALLA[wd].join(' · ')}`, 'good')}${chip(`⚠️ ${L('ராகு','Rahu')} ${TC_RAHU[wd]}`, 'bad')}</div>`
+    + (evChips ? `<div class="tc-chips">${evChips}</div>` : '')
+    + `<details class="tc-more"><summary>${L('திதி நேரங்கள், விவரம்','Tithi timings, details')}</summary><div class="tc-note">${more}</div></details>`
+    + `<div class="tc-row"><span>${L('இன்றைய வேலைகள்','Today\'s tasks')}</span><span>${tasks.length ? tasks.map(x=>'☐ '+escapeHtml(x.title)).join('<br>') : L('நிலுவை இல்லை','Nothing pending')}</span></div>`
     + reminders
-    + `<div class="cx-actions">${cxBtn('open','🗓️ காலண்டர்')}${cxBtn('sharePan','📤 பஞ்சாங்கம்')}${cxBtn('shareSum','📤 மாதச் சுருக்கம்')}</div>`);
+    + `<div class="cx-actions">${cxBtn('open',L('🗓️ காலண்டர்','🗓️ Calendar'))}${cxBtn('sharePan',L('📤 பஞ்சாங்கம்','📤 Panchangam'))}${cxBtn('shareSum',L('📤 மாதச் சுருக்கம்','📤 Month summary'))}</div>`);
 }
+setInterval(()=>{ if(!document.hidden && cxShowToday && document.getElementById('panel-dashboard')?.classList.contains('active')) renderTodayCard(); }, 60000);
 function cxRefresh(){
   renderTodayCard();
   if(document.getElementById('panel-calendar')?.classList.contains('active')) renderCalendar();
@@ -4402,14 +4496,14 @@ function cxSharePanchang(sel){
   const plain = s => s.replace(/<br>/g,' ').replace(/<[^>]+>/g,'');
   cxWhatsApp([`*${d}-${m+1}-${y} ${TC_WEEK[wd]}*`, `${TC_YEARS[td.year]} - ${TC_MONTHS[td.month]} ${td.day}`,
     ...TC.events(y,m,d).map(k=>`${TC_EVENTS[k][1]}: ${tcSpan(k,mid)}`),
-    `நல்ல நேரம்: ${TC_NALLA[wd].join(', ')}`, `ராகு காலம்: ${TC_RAHU[wd]}`, `எமகண்டம்: ${TC_YAMA[wd]}`,
-    `திதி: ${plain(tcElement(TC.tithiAt, tcTithiName, sun.rise, mid))}`,
-    `நட்சத்திரம்: ${plain(tcElement(TC.nakAt, i=>TC_NAK[i], sun.rise, mid))}`].join('\n').replace(/இன்று /g, y===tcToday().y && m===tcToday().m && d===tcToday().d ? 'இன்று ' : ''));
+    `${L('நல்ல நேரம்','Nalla Neram')}: ${TC_NALLA[wd].join(', ')}`, `${L('ராகு காலம்','Rahu Kalam')}: ${TC_RAHU[wd]}`, `${L('எமகண்டம்','Yamagandam')}: ${TC_YAMA[wd]}`,
+    `${L('திதி','Tithi')}: ${plain(tcElement(TC.tithiAt, tcTithiName, sun.rise, mid))}`,
+    `${L('நட்சத்திரம்','Nakshatra')}: ${plain(tcElement(TC.nakAt, i=>TC_NAK[i], sun.rise, mid))}`].join('\n').replace(new RegExp(L('இன்று ','Today '),'g'), y===tcToday().y && m===tcToday().m && d===tcToday().d ? L('இன்று ','Today ') : ''));
 }
 function cxShareSummary(){
   const inc = sumBy(state.income, e=>isThisMonth(e.date)), exp = sumBy(state.expense, e=>isThisMonth(e.date)), sav = sumBy(state.savings, e=>isThisMonth(e.date));
   const { y,m } = tcToday();
-  cxWhatsApp([`*${TC_GMONTHS[m]} ${y} கணக்குச் சுருக்கம்*`, `வரவு: ${fmtINR(inc)}`, `செலவு: ${fmtINR(exp)}`, `சேமிப்பு: ${fmtINR(sav)}`, `மீதம்: ${fmtINR(inc-exp-sav)}`].join('\n'));
+  cxWhatsApp([`*${TC_GMONTHS[m]} ${y} ${L('கணக்குச் சுருக்கம்','summary')}*`, `${L('வரவு','Income')}: ${fmtINR(inc)}`, `${L('செலவு','Expense')}: ${fmtINR(exp)}`, `${L('சேமிப்பு','Savings')}: ${fmtINR(sav)}`, `${L('மீதம்','Balance')}: ${fmtINR(inc-exp-sav)}`].join('\n'));
 }
 
 /* ---- Add / edit modal ---- */
@@ -4422,23 +4516,23 @@ function cxOpenModal(kind, id){
   const field = (label, html, cls='') => `<div class="field-row ${cls}"><label class="field">${label}</label>${html}</div>`;
   const num = (fid, v, extra='') => `<input type="number" id="${fid}" value="${v ?? ''}" min="0" ${extra}>`;
   const opts = (list, sel) => list.map((n,i)=>`<option value="${i}" ${i===sel?'selected':''}>${n}</option>`).join('');
-  let html = field('பெயர்', `<input type="text" id="cx-title" maxlength="80" value="${item?escapeHtml(item.title):''}">`);
+  let html = field(L('பெயர்','Name'), `<input type="text" id="cx-title" maxlength="80" value="${item?escapeHtml(item.title):''}">`);
   if(k==='bill'){
-    html += field('வகை', `<select id="cx-type"><option value="bill">Bill</option><option value="chit" ${x.type==='chit'?'selected':''}>சீட்டு</option></select>`)
-      + field('ஒவ்வொரு மாதமும் எந்தத் தேதி (1-31)', num('cx-day', x.day, 'max="31"')) + field('தொகை (₹)', num('cx-amount', x.amount));
+    html += field(L('வகை','Type'), `<select id="cx-type"><option value="bill">Bill</option><option value="chit" ${x.type==='chit'?'selected':''}>${L('சீட்டு','Chit')}</option></select>`)
+      + field(L('ஒவ்வொரு மாதமும் எந்தத் தேதி (1-31)','Day of month (1-31)'), num('cx-day', x.day, 'max="31"')) + field(L('தொகை (₹)','Amount (₹)'), num('cx-amount', x.amount));
   } else if(k==='event'){
     const date = x.mode==='date' ? cxISO(tcToday().y, x.month, x.day) : cxISO(tcSel?.y ?? tcToday().y, tcSel?.m ?? tcToday().m, tcSel?.d ?? tcToday().d);
     const tithi = x.mode==='tithi';
-    html += field('கணக்கு முறை', `<select id="cx-mode"><option value="date">ஆங்கிலத் தேதி (பிறந்தநாள், திருமண நாள்)</option><option value="tithi" ${tithi?'selected':''}>தமிழ் மாதம் + திதி (திதி நாள்)</option></select>`)
-      + field('தேதி', `<input type="date" id="cx-date" value="${date}">`, tithi?'cx-d cx-hide':'cx-d')
-      + field('தமிழ் மாதம்', `<select id="cx-tmonth">${opts(TC_MONTHS, x.tmonth)}</select>`, tithi?'cx-t':'cx-t cx-hide')
-      + field('திதி', `<select id="cx-tithi">${opts(Array.from({length:30},(_,i)=>cxTithiLabel(i)), x.tithi)}</select>`, tithi?'cx-t':'cx-t cx-hide')
-      + field('எத்தனை நாள் முன் நினைவூட்ட', num('cx-remind', x.remind ?? 7, 'max="60"'));
+    html += field(L('கணக்கு முறை','Based on'), `<select id="cx-mode"><option value="date">${L('ஆங்கிலத் தேதி (பிறந்தநாள், திருமண நாள்)','English date (birthday, anniversary)')}</option><option value="tithi" ${tithi?'selected':''}>${L('தமிழ் மாதம் + திதி (திதி நாள்)','Tamil month + tithi (death anniversary)')}</option></select>`)
+      + field(L('தேதி','Date'), `<input type="date" id="cx-date" value="${date}">`, tithi?'cx-d cx-hide':'cx-d')
+      + field(L('தமிழ் மாதம்','Tamil month'), `<select id="cx-tmonth">${opts(TC_MONTHS, x.tmonth)}</select>`, tithi?'cx-t':'cx-t cx-hide')
+      + field(L('திதி','Tithi'), `<select id="cx-tithi">${opts(Array.from({length:30},(_,i)=>cxTithiLabel(i)), x.tithi)}</select>`, tithi?'cx-t':'cx-t cx-hide')
+      + field(L('எத்தனை நாள் முன் நினைவூட்ட','Remind how many days before'), num('cx-remind', x.remind ?? 7, 'max="60"'));
   } else {
-    html += field('பண்டிகை தேதி', `<input type="date" id="cx-date" value="${x.date||''}">`)
-      + field('ஒதுக்க வேண்டிய தொகை (₹)', num('cx-target', x.target)) + field('இதுவரை சேர்ந்தது (₹)', num('cx-saved', x.saved ?? 0));
+    html += field(L('பண்டிகை தேதி','Festival date'), `<input type="date" id="cx-date" value="${x.date||''}">`)
+      + field(L('ஒதுக்க வேண்டிய தொகை (₹)','Target amount (₹)'), num('cx-target', x.target)) + field(L('இதுவரை சேர்ந்தது (₹)','Saved so far (₹)'), num('cx-saved', x.saved ?? 0));
   }
-  document.getElementById('cxModalTitle').textContent = { bill:'Bill / சீட்டு', event:'குடும்ப விசேஷம்', fest:'பண்டிகை பட்ஜெட்' }[k];
+  document.getElementById('cxModalTitle').textContent = { bill:L('Bill / சீட்டு','Bill / Chit'), event:L('குடும்ப விசேஷம்','Family occasion'), fest:L('பண்டிகை பட்ஜெட்','Festival budget') }[k];
   document.getElementById('cxModalBody').innerHTML = html;
   document.getElementById('cxModalBackdrop').classList.add('show'); pushModalHistoryState();
 }
@@ -4482,6 +4576,7 @@ document.addEventListener('click', e=>{
     input.value = date; input.dispatchEvent(new Event('input'));
   }
   else if(cx==='paid') cxTogglePaid(id, ym);
+  else if(cx==='task'){ openTaskModal(); document.getElementById('tk-repeat').value = 'none'; document.getElementById('tk-date').value = date; }
   else if(cx==='new') cxOpenModal(kind);
   else if(cx==='edit') cxOpenModal(null, id);
   else if(cx==='del') openConfirmModal(tText('confirmDeleteBody'), async ()=>{
